@@ -28,7 +28,7 @@ export default function Footer({ data }) {
               {name?.split(' ')[0] || 'Sam'}
               <span className="logo-bracket">/&gt;</span>
             </span>
-            <p>AI/ML Architecture Director & Engineering Team Lead</p>
+            <p>Enterprise Architecture & Engineering Leader</p>
           </div>
 
           <div className="footer-social">

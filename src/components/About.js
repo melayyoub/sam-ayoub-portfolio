@@ -18,9 +18,9 @@ export default function About({ data }) {
 
   const stats = [
     { label: 'Years Experience', value: '15+', icon: '🚀' },
-    { label: 'AI Projects', value: '20+', icon: '🤖' },
-    { label: 'Certifications', value: '8+', icon: '🏆' },
-    { label: 'Open Source', value: '5+', icon: '💻' },
+    { label: 'Cloud Platforms', value: '3', icon: '☁️' },
+    { label: 'DPBoost Clients', value: '7+', icon: '🔌' },
+    { label: 'OSdata Companies', value: '100K+', icon: '📊' },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function About({ data }) {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">About Me</span>
-          <h2 className="section-title">AI/ML Architecture Director & <span className="gradient-text">Engineering Team Lead</span></h2>
+          <h2 className="section-title">Enterprise Architecture & <span className="gradient-text">Engineering Leader</span></h2>
         </motion.div>
 
         <div className="about-grid">

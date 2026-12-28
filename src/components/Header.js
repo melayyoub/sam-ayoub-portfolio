@@ -158,7 +158,7 @@ export default function Header({ data }) {
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
           >
-            🧠 AI/ML Architecture Director & Engineering Team Lead
+            🏛️ Enterprise Architecture & Engineering Leader
           </motion.div>
 
           <h1 className="hero-title">

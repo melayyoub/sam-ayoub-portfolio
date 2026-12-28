@@ -400,10 +400,10 @@ function Bookshelf({ position = [-3.5, 0, -1] }) {
 function CertFrames({ onClick, isHovered, onHover = () => {} }) {
   const certs = [
     { label: 'AWS Solutions Architect', pos: [-1.2, 2.2, -2.94] },
-    { label: 'NVIDIA AI Inference', pos: [0, 2.2, -2.94] },
-    { label: 'Kubernetes Admin', pos: [1.2, 2.2, -2.94] },
-    { label: 'Azure DevOps', pos: [-0.6, 1.5, -2.94] },
-    { label: 'MLOps Engineer', pos: [0.6, 1.5, -2.94] },
+    { label: 'Google Cloud Apigee', pos: [0, 2.2, -2.94] },
+    { label: 'AWS Serverless Apps', pos: [1.2, 2.2, -2.94] },
+    { label: 'Elastic Cloud Infra', pos: [-0.6, 1.5, -2.94] },
+    { label: 'Meta Front-End Dev', pos: [0.6, 1.5, -2.94] },
   ];
 
   return (

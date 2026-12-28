@@ -26,8 +26,8 @@ export default function CaseStudies({ data }) {
           <span className="section-tag">Case Studies</span>
           <h2 className="section-title">AI/ML Systems I{'\''}ve <span className="gradient-text">Architected</span></h2>
           <p className="section-subtitle">
-            Founder &amp; principal architect of the Reallexi LLC product suite — production AI systems
-            spanning RAG memory, ML model training, autonomous agents, and infrastructure.
+            Selected independent technology projects built through Reallexi LLC, separate from banking
+            employment, spanning AI agents, RAG memory, model training, and API infrastructure.
           </p>
         </motion.div>
 

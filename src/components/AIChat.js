@@ -8,40 +8,38 @@ import { FiMessageCircle, FiX, FiSend, FiCpu } from 'react-icons/fi';
 
 /* ─── Resume Knowledge Base ─── */
 const RESUME_KB = {
-  name: "Sam Ayoub (Mutasem Elayyoub)",
-  title: "AI/ML Architecture Director & Engineering Team Lead / Big Data & ML Training Systems",
-  location: "Cary, NC / San Diego, CA",
-  currentRole: "Software Architect Consultant at First Citizens Bank, and Founder & Principal Architect of Reallexi LLC",
-  summary: "15+ years directing engineering teams and owning architecture for AI/ML integration, big data platforms, and ML model training — plus a deep enterprise background in FinTech, SaaS, and software migration/integration.",
-  expertise: [
-    "Team Direction & Architecture Leadership",
-    "Big Data & Data Pipelines (Kafka, Spark, ETL/ELT)",
-    "ML Model Training & Fine-Tuning (LoRA, checkpoint lineage, distributed training)",
-    "AI/ML Engineering & LLM Integration",
-    "AI Agents & Orchestration (LangChain, CrewAI, MCP)",
-    "RAG & Vector Databases",
-    "Cloud Infrastructure (AWS, Docker, Kubernetes)",
-    "Software Migration & Integration Consulting (FinTech & Banking)"
-  ],
+  name: "Sam Ayoub, MBA (Mutasem Elayyoub)",
+  title: "Enterprise Architecture & Engineering Leader",
+  location: "Cary, NC",
+  currentRole: "Enterprise Lead Architect at First Citizens Bank",
+  summary: "Sam aligns business priorities with technology strategy, cloud-native modernization, AI integration, and scalable API ecosystems in banking and financial services.",
+  leadership: "enterprise architecture, technology strategy, roadmaps, digital transformation, engineering leadership, and project delivery",
+  technology: "AI strategy and automation, cloud architecture (AWS, Azure, GCP), API lifecycle management, platform engineering, cybersecurity, IAM, and CI/CD",
   certifications: [
-    "NVIDIA Deep Learning Institute — Generative AI & LLMs",
-    "NVIDIA NIM Agent Builder",
-    "AWS Certified Solutions Architect Associate",
-    "Docker Certified Associate"
+    "AWS Certified Solutions Architect – Associate",
+    "AWS Fundamentals: Building Serverless Applications",
+    "Google Cloud Apigee API Platform Specialization",
+    "Elastic Cloud Infrastructure: Scaling and Automation",
+    "Meta Front-End Developer"
   ],
-  companies: ["Reallexi LLC (Founder)", "First Citizens Bank / Silicon Valley Bank", "Silicon Valley Bank", "Achieve Internet", "Aira", "Outsell Inc."],
+  history: [
+    "First Citizens Bank: Enterprise Lead Architect (Feb 2025 – Present), API Architect Lead (Apr 2023 – Jul 2025)",
+    "Silicon Valley Bank: Senior Principal Software Engineer – API Enterprise Capabilities Architect (Jan 2023 – Jan 2024), Sr. Principal Software Engineer – API Tech Lead/Architect (Sep 2022 – Jan 2024), Principal Software Engineer – API Tech/Dev Experience Lead (Jul 2020 – Sep 2022)",
+    "Achieve Internet: Lead Software Architect and Senior Lead Engineer (Mar 2019 – Mar 2020)",
+    "Aira: Senior Software Engineer and Senior Lead Drupal Engineer (Nov 2017 – Dec 2018)",
+    "Outsell, Inc.: Senior Lead Developer (Dec 2015 – Apr 2018)",
+    "Ruckus Wireless: Senior PHP Developer (Mar 2015 – Oct 2015)"
+  ],
   projects: [
-    "RealLexi / RealMemoryAI — tenant-isolated company-memory RAG platform (https://realmemoryai.com)",
-    "AI Model Builder — local ML training platform with checkpoint lineage & LoRA/GGUF artifacts (https://llm.reallexi.io)",
-    "AI Apply Pilot — evidence-based, human-approved AI job-search workspace (https://aiapplypilot.com)",
-    "Real Memory AI Agent — workspace-aware VS Code engineering agent",
-    "RealLexi AI Studio — privacy-aware AI image & video generation (https://ai.reallexi.com)",
-    "RLX Gate — self-hosted API gateway, Go control plane for Envoy (https://rlxgate.com)",
-    "ApiDocPro — hosted OpenAPI/GraphQL documentation SaaS (https://apidocpro.com)",
-    "Reallexi LLC — the AI product studio behind all of the above (https://reallexi.io)"
+    "Real Memory AI — AI agent and developer automation platform (https://realmemoryai.com)",
+    "AI Model Builder — local ML training platform (https://llm.reallexi.io)",
+    "AI Apply Pilot — human-approved AI job-search workspace (https://aiapplypilot.com)",
+    "RealLexi AI Studio — AI image & video generation (https://ai.reallexi.com)",
+    "RLX Gate — self-hosted API gateway (https://rlxgate.com)",
+    "ApiDocPro — hosted API documentation (https://apidocpro.com)"
   ],
-  skills: ["Big Data Pipelines", "ML Model Training", "LangChain", "TensorFlow", "PyTorch", "NVIDIA AI & NIM", "MLOps", "RAG Pipelines", "React", "Node.js", "Python", "Docker", "Kubernetes"],
-  education: "MBA (Management), BS Computer Science, NVIDIA Deep Learning Institute certifications",
+  tools: "Salesforce, Auth0, Jira, Git, Jenkins, GitLab, CircleCI, Docker, Kubernetes, Python, TypeScript, JavaScript, Node.js, PHP",
+  education: "MBA, Business Administration & Management, Keller Graduate School of Management (2014); BS, Computer Science, New York Institute of Technology (2012)",
   website: "https://sam.reallexi.com",
   linkedin: "linkedin.com/in/samelayyoub"
 };
@@ -49,60 +47,34 @@ const RESUME_KB = {
 /* ─── Local Knowledge Matcher ─── */
 function getLocalResponse(query) {
   const q = query.toLowerCase();
+  const has = (...terms) => terms.some((term) => q.includes(term));
 
-  // Name identification — highest priority
-  if (q.includes('sam ayoub') || q.includes('mutasem elayyoub') || q.includes('who is sam') || q.includes('who is mutasem') || q === 'who are you') {
-    return `${RESUME_KB.name} is a ${RESUME_KB.title} based in ${RESUME_KB.location}. ${RESUME_KB.summary} Currently: ${RESUME_KB.currentRole}. Visit ${RESUME_KB.website} for more.`;
+  if (has('sam ayoub', 'mutasem elayyoub', 'who is sam', 'who is mutasem') || q === 'who are you') {
+    return `${RESUME_KB.name} is an ${RESUME_KB.title} based in ${RESUME_KB.location}. ${RESUME_KB.summary} Current role: ${RESUME_KB.currentRole}.`;
   }
-
-  // Team direction & leadership
-  if (q.includes('team') || q.includes('leadership') || q.includes('direct') || q.includes('mentor') || q.includes('manage')) {
-    return `Sam directs engineering teams and owns architecture end-to-end as ${RESUME_KB.currentRole}. He sets technical roadmap, mentors engineers, and is the final architecture decision-maker on AI/ML and big-data initiatives across FinTech and his own product studio, Reallexi LLC.`;
+  if (has('contact', 'hire', 'reach', 'email', 'connect')) {
+    return `Reach Sam through the contact section below, or connect on LinkedIn at ${RESUME_KB.linkedin}.`;
   }
-
-  // Big data & ML training
-  if (q.includes('big data') || q.includes('data pipeline') || q.includes('train') || q.includes('fine-tun') || q.includes('fine tun') || q.includes('spark') || q.includes('kafka')) {
-    return `Sam architects big-data pipelines and directs ML model training strategy — dataset pipelines, distributed/phased training, LoRA fine-tuning, and checkpoint-aware artifact lineage. He built this firsthand as the architect of AI Model Builder (llm.reallexi.io), a local training platform with full model lineage from raw data to deployable model.`;
+  if (has('certif', 'education', 'degree', 'qualif', 'mba')) {
+    return `Certifications and training: ${RESUME_KB.certifications.join('; ')}. Education: ${RESUME_KB.education}.`;
   }
-
-  // Migration & integration — supporting expertise
-  if (q.includes('migration') || q.includes('integration') || q.includes('consultant') || q.includes('architect')) {
-    return `Sam is an AI/ML Architecture Director & Engineering Team Lead with 15+ years of experience, including deep Software Migration & Integration Consulting in FinTech. He specializes in legacy-to-cloud migration, enterprise integration patterns, and API modernization — currently at First Citizens Bank (SVB division) in ${RESUME_KB.location} — alongside directing architecture for the AI product suite at Reallexi LLC.`;
+  if (has('project', 'portfolio', 'real memory', 'rag')) {
+    return `Independent projects, separate from Sam's banking employment: ${RESUME_KB.projects.join(' | ')}.`;
   }
-
-  // Experience / career
-  if (q.includes('experience') || q.includes('work') || q.includes('career') || q.includes('history')) {
-    return `Sam has 15+ years of software architecture and migration experience. Currently a ${RESUME_KB.currentRole}, leading AI-first API modernization and migration. Previously at ${RESUME_KB.companies.slice(1).join(', ')}, building enterprise platforms, migration frameworks, and cloud infrastructure.`;
+  if (has('experience', 'work', 'career', 'history', 'current', 'job')) {
+    return `Sam's experience: ${RESUME_KB.history.join('. ')}.`;
   }
-
-  // Skills / tech stack
-  if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('what can')) {
-    return `Sam's core expertise: Software Migration & Integration, ${RESUME_KB.skills.join(', ')}. Certified in ${RESUME_KB.certifications.join(', ')}.`;
+  if (has('team', 'leadership', 'mentor', 'manage', 'architect', 'strategy')) {
+    return `Sam is currently ${RESUME_KB.currentRole}, leading technical direction and enterprise architecture strategy. Leadership expertise: ${RESUME_KB.leadership}.`;
   }
-
-  // Projects
-  if (q.includes('project') || q.includes('portfolio') || q.includes('build') || q.includes('created')) {
-    return `Key projects: ${RESUME_KB.projects.join(' | ')}. Each leverages cutting-edge AI and modern architecture patterns.`;
+  if (has('skill', 'tech', 'stack', 'tool', 'cloud', 'api', 'security')) {
+    return `Technology expertise: ${RESUME_KB.technology}. Additional tools: ${RESUME_KB.tools}.`;
   }
-
-  // Certifications
-  if (q.includes('certif') || q.includes('education') || q.includes('degree') || q.includes('qualif')) {
-    return `Certifications: ${RESUME_KB.certifications.join(', ')}. Education: ${RESUME_KB.education}.`;
+  if (/\b(ai|agents?|llms?)\b/.test(q) || has('machine learning')) {
+    return "Sam's AI work covers AI strategy and automation, including AI-enabled workflow integration at First Citizens Bank. Independently, Sam builds Real Memory AI, with hands-on work on local-model serving, retrieval-augmented generation (RAG), persistent context and engineering workflows.";
   }
-
-  // Contact
-  if (q.includes('contact') || q.includes('hire') || q.includes('reach') || q.includes('email') || q.includes('connect')) {
-    return `Reach Sam through the contact section below, or connect on LinkedIn at ${RESUME_KB.linkedin}. He's open to discussing migration consulting, architecture reviews, and integration projects.`;
-  }
-
-  // AI expertise
-  if (q.includes('ai') || q.includes('agent') || q.includes('llm') || q.includes('machine learning') || q.includes('nvidia')) {
-    return `Sam's AI expertise includes: ${RESUME_KB.expertise.slice(2).join(', ')}. He holds ${RESUME_KB.certifications.slice(0, 2).join(' and ')} certifications and builds production-grade AI systems that integrate with enterprise migration workflows.`;
-  }
-
-  // Location
-  if (q.includes('location') || q.includes('where') || q.includes('based') || q.includes('live')) {
-    return `Sam is based in ${RESUME_KB.location}. He works remotely and is available for consulting engagements nationwide.`;
+  if (has('location', 'where', 'based', 'live')) {
+    return `Sam is based in ${RESUME_KB.location} and works remotely.`;
   }
 
   return null;
@@ -242,7 +214,7 @@ export default function AIChat() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: "Hi! I'm Sam's AI assistant. I can tell you about his experience, skills, projects, or anything about his portfolio. What would you like to know?",
+      text: "Hi! I'm Sam's AI assistant. I can tell you about Sam's experience, skills, projects, or anything else in this portfolio. What would you like to know?",
       thinking: null,
     },
   ]);
@@ -284,23 +256,22 @@ const FALLBACK_PROXY_URL = 'https://api.codetabs.com/v1/proxy?quest=' + encodeUR
 
 const SYSTEM_PROMPT = `You are Sam Ayoub's professional AI assistant. Answer questions about Sam using this data FIRST before any external knowledge:
 
-Sam Ayoub (Mutasem Elayyoub) — Software Architect & Engineering Director / Software Migration & Integration Consultant
-Location: Cary, NC / San Diego, CA
-Current: Senior Software Architect at First Citizens Bank (Silicon Valley Bank division)
-Summary: 15+ years leading software architecture, migration, and integration across FinTech, AI & SaaS.
-PRIMARY EXPERTISE: Software Migration & Integration Consulting, Enterprise Architecture, API Modernization
-AI EXPERTISE: AI/ML Engineering, LLM Integration, AI Agents (LangChain, CrewAI), RAG & Vector DBs, MLOps
-Certifications: NVIDIA Deep Learning Institute (GenAI & LLMs), NVIDIA NIM Agent Builder, AWS Solutions Architect, K8s CKA
-Companies: First Citizens Bank/SVB, Silicon Valley Bank, Achieve Internet, Aira, Outsell Inc.
-Projects: OpenAPI/AsyncAPI UI Render, RealLexi, API Doc Pro, GetFreeAPI, DDKits
-Skills: React, Vue, Node.js, Python, Docker, Kubernetes, LangChain, TensorFlow, PyTorch
-Education: BS Computer Science
-Website: https://sam.reallexi.com
+${RESUME_KB.name} — ${RESUME_KB.title}
+Location: ${RESUME_KB.location}
+Current: ${RESUME_KB.currentRole}
+Summary: ${RESUME_KB.summary}
+Leadership: ${RESUME_KB.leadership}
+Technology: ${RESUME_KB.technology}
+Experience: ${RESUME_KB.history.join('; ')}
+Independent projects (separate from banking employment): ${RESUME_KB.projects.join('; ')}
+Certifications: ${RESUME_KB.certifications.join('; ')}
+Tools: ${RESUME_KB.tools}
+Education: ${RESUME_KB.education}
+Website: ${RESUME_KB.website}
 RULES:
 - When asked about Sam, Mutasem, or Elayyoub — answer from the data above FIRST
-- Be helpful, professional, and concise
-- Emphasize migration & integration as primary expertise
-- AI/ML is a strong secondary expertise area`;
+- Never invent employers, dates, metrics, or certifications
+- Be helpful, professional, and concise`;
 
   const callNimAPI = useCallback(async (userMessage) => {
     // FIRST: Check local knowledge base
@@ -387,11 +358,11 @@ RULES:
       console.error('[AIChat] API call failed:', error.message);
       // Provide a helpful fallback based on the query type
       const fallbackResponse = getLocalResponse(userMessage)
-        || "I can tell you about Sam's experience in software migration & integration, AI/ML engineering, his projects, certifications, or skills. What would you like to explore?";
+        || "I can tell you about Sam's experience in enterprise architecture, API platforms, and AI integration, or about projects, certifications, and skills. What would you like to explore?";
       setMessages(prev => [...prev, {
         role: 'assistant',
         text: fallbackResponse,
-        thinking: `API unavailable (${error.message}) — using local knowledge base`
+        thinking: 'Answered from portfolio knowledge base'
       }]);
     } finally {
       setIsThinking(false); setIsLoading(false);

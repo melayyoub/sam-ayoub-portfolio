@@ -73,7 +73,7 @@
     "dev": "npm run webpack-dev-server -- --env mode=development",
     "prod": "npm run webpack -- --env mode=production",
     "resume:build": "node scripts/generate-resume.js",
-    "predeploy": "npm run resume:build && npm run build",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {

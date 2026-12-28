@@ -57,7 +57,7 @@ export default function Contact({ data }) {
         >
           <span className="section-tag">Contact</span>
           <h2 className="section-title">Let{'\''}s <span className="gradient-text">Connect</span></h2>
-          <p className="section-subtitle">Ready to discuss AI architecture, team leadership, or innovative projects?</p>
+          <p className="section-subtitle">Ready to discuss enterprise architecture, API platforms, or AI integration?</p>
         </motion.div>
 
         <div className="contact-grid">
@@ -69,7 +69,7 @@ export default function Contact({ data }) {
             transition={{ duration: 0.6 }}
           >
             <h3>Get In Touch</h3>
-            <p>Feel free to reach out for AI consulting, architecture reviews, or collaboration opportunities.</p>
+            <p>Feel free to reach out about enterprise architecture, engineering leadership, or collaboration opportunities.</p>
 
             <div className="contact-details">
               {contactInfo.map((item, i) => (
@@ -132,7 +132,7 @@ export default function Contact({ data }) {
               </div>
               <div className="form-group">
                 <label htmlFor="subject">Subject</label>
-                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="AI Architecture Consulting" />
+                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Enterprise Architecture" />
               </div>
               <div className="form-group">
                 <label htmlFor="message">Message</label>

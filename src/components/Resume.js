@@ -168,7 +168,7 @@ export default function Resume({ data }) {
                   >
                     <div className="cert-icon">🏆</div>
                     <h3>{cert.title || cert.name}</h3>
-                    <p>{cert.issuer}</p>
+                    <p>{cert.issuer || cert.source}</p>
                     <span className="cert-date">{cert.date}</span>
                   </motion.a>
                 ))}

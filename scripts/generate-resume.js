@@ -1,6 +1,7 @@
 /**
  * Generates resume.pdf and resume.docx from public/assets/resume.json
- * so the downloadable resume files can never drift from the live site.
+ * as an alternative to the hand-made resume files. Not part of `npm run deploy`:
+ * running it OVERWRITES public/assets/resume.pdf and resume.docx.
  *
  * Usage: node scripts/generate-resume.js
  */
