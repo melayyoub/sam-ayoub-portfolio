@@ -41,7 +41,7 @@ export default function Header({ data }) {
     { id: 'office', label: '3D Office' },
     { id: 'resume', label: 'Resume' },
     { id: 'case-studies', label: 'Case Studies' },
-    { id: 'portfolio', label: 'Works' },
+    { id: 'portfolio', label: 'Projects' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -158,7 +158,7 @@ export default function Header({ data }) {
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
           >
-            🏛️ Enterprise Architecture & Engineering Leader
+            Enterprise Lead Architect at First Citizens Bank
           </motion.div>
 
           <h1 className="hero-title">
@@ -181,11 +181,11 @@ export default function Header({ data }) {
           </div>
 
           <motion.div className="hero-cta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
-            <button className="btn-primary" onClick={() => scrollTo('office')}>
-              🏢 Visit My Virtual Office
+            <button className="btn-primary" onClick={() => scrollTo('resume')}>
+              View Resume
             </button>
-            <button className="btn-outline" onClick={() => scrollTo('resume')}>
-              📋 View Resume
+            <button className="btn-outline" onClick={() => scrollTo('contact')}>
+              Get in Touch
             </button>
           </motion.div>
         </motion.div>

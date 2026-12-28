@@ -7,7 +7,7 @@
 /* eslint-disable react/prop-types */
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiMapPin, FiMail, FiPhone, FiDownload, FiGithub, FiLinkedin, FiCpu } from 'react-icons/fi';
+import { FiMapPin, FiMail, FiPhone, FiDownload, FiGithub, FiLinkedin, FiCpu, FiBriefcase, FiCloud, FiUsers, FiDatabase } from 'react-icons/fi';
 import ProfileJpg from '../assets/images/profilepic.jpeg';
 
 export default function About({ data }) {
@@ -17,10 +17,10 @@ export default function About({ data }) {
   const profilepic = ProfileJpg;
 
   const stats = [
-    { label: 'Years Experience', value: '15+', icon: '🚀' },
-    { label: 'Cloud Platforms', value: '3', icon: '☁️' },
-    { label: 'DPBoost Clients', value: '7+', icon: '🔌' },
-    { label: 'OSdata Companies', value: '100K+', icon: '📊' },
+    { label: 'Years Experience', value: '15+', icon: <FiBriefcase /> },
+    { label: 'Cloud Platforms', value: '3', icon: <FiCloud /> },
+    { label: 'DPBoost Clients', value: '7+', icon: <FiUsers /> },
+    { label: 'OSdata Companies', value: '100K+', icon: <FiDatabase /> },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function About({ data }) {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">About Me</span>
-          <h2 className="section-title">Enterprise Architecture & <span className="gradient-text">Engineering Leader</span></h2>
+          <h2 className="section-title">Aligning Business and <span className="gradient-text">Technology Strategy</span></h2>
         </motion.div>
 
         <div className="about-grid">

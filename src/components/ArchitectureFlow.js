@@ -29,7 +29,6 @@ export default function ArchitectureFlow({ steps, label }) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.08 }}
           >
-            <span className="flow-node-icon" aria-hidden="true">{step.icon}</span>
             <span className="flow-node-label">{step.label}</span>
             {step.sublabel && <span className="flow-node-sublabel">{step.sublabel}</span>}
           </motion.div>

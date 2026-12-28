@@ -24,7 +24,7 @@ export default function CaseStudies({ data }) {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">Case Studies</span>
-          <h2 className="section-title">AI/ML Systems I{'\''}ve <span className="gradient-text">Architected</span></h2>
+          <h2 className="section-title">Systems I{'\''}ve <span className="gradient-text">Architected</span></h2>
           <p className="section-subtitle">
             Selected independent technology projects built through Reallexi LLC, separate from banking
             employment, spanning AI agents, RAG memory, model training, and API infrastructure.

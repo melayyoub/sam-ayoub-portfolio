@@ -34,7 +34,7 @@ export default function Portfolio({ data }) {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">Portfolio</span>
-          <h2 className="section-title">Featured <span className="gradient-text">AI Projects</span></h2>
+          <h2 className="section-title">Selected <span className="gradient-text">Projects</span></h2>
         </motion.div>
 
         {/* Filter buttons */}
@@ -47,7 +47,7 @@ export default function Portfolio({ data }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {cat === 'all' ? '🌐 All' : cat}
+              {cat === 'all' ? 'All' : cat}
             </motion.button>
           ))}
         </div>
@@ -109,9 +109,11 @@ export default function Portfolio({ data }) {
                   </div>
                   <p>{selectedProject.description}</p>
                   <div className="modal-actions">
-                    <a href={selectedProject.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      <FiExternalLink /> View Project
-                    </a>
+                    {selectedProject.url && (
+                      <a href={selectedProject.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                        <FiExternalLink /> View Project
+                      </a>
+                    )}
                     {selectedProject.github && (
                       <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
                         <FiGithub /> Source Code

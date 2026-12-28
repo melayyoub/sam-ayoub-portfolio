@@ -1589,7 +1589,6 @@ section[id] {
 
   .resume-tabs { gap: 4px; }
   .resume-tab { padding: 8px 12px; font-size: 0.8rem; }
-  .resume-tab span { display: none; }
 
   .projects-grid { grid-template-columns: 1fr; }
 
@@ -2074,4 +2073,46 @@ section[id] {
     padding: 8px 12px;
     font-size: 0.75rem;
   }
+}
+
+/* Experience: roles grouped by employer */
+.employer-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 16px;
+}
+.employer-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.employer-location {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.employer-role + .employer-role {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-glass);
+}
+.employer-role .timeline-role { margin-bottom: 0; }
+.job-highlights {
+  list-style: disc;
+  margin: 0;
+  padding-left: 20px;
+}
+.job-highlights li {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.stat-icon,
+.cert-icon { color: var(--accent-blue); }
+.cert-icon { font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .header-particles { display: none; }
 }

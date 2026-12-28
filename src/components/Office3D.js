@@ -835,14 +835,16 @@ function OverlayPanel({ type, data, onClose }) {
           <button className="office-overlay-close" onClick={onClose}>✕</button>
           {type === 'resume' && (
             <div className="office-overlay-content">
-              <h2>📋 Resume</h2>
+              <h2>Resume</h2>
               {data?.work && data.work.length > 0 ? (
                 data.work.map((job, i) => (
                   <div key={i} className="office-resume-item">
                     <h3>{job.company}</h3>
                     <p className="office-resume-role">{job.title}</p>
                     <p className="office-resume-years">{job.years}</p>
-                    <p className="office-resume-desc">{job.description}</p>
+                    <ul className="job-highlights">
+                      {job.highlights?.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
                   </div>
                 ))
               ) : (
@@ -852,7 +854,7 @@ function OverlayPanel({ type, data, onClose }) {
           )}
           {type === 'certs' && (
             <div className="office-overlay-content">
-              <h2>🏆 Certifications</h2>
+              <h2>Certifications</h2>
               {data?.certs && data.certs.length > 0 ? (
                 data.certs.map((cert, i) => (
                   <div key={i} className="office-cert-item">
@@ -903,14 +905,13 @@ export default function Office3D({ resumeData }) {
   return (
     <section className="office-3d-section" id="office">
       <div className="office-3d-header">
-        <h2>🏢 My Digital Office</h2>
+        <h2>My Digital Office</h2>
         <p>Step inside and explore — click the desk for my resume, the wall for certifications, or the AI assistant to chat</p>
       </div>
 
       {!isEntered ? (
         <div className="office-entrance">
           <div className="office-entrance-content">
-            <div className="office-entrance-icon">🏢</div>
             <h2>Welcome to My Virtual Office</h2>
             <p>Come on in — make yourself at home</p>
             <motion.button
@@ -919,7 +920,7 @@ export default function Office3D({ resumeData }) {
               whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(74, 158, 255, 0.5)' }}
               whileTap={{ scale: 0.95 }}
             >
-              🚪 Enter Office
+              Enter Office
             </motion.button>
           </div>
         </div>
@@ -943,7 +944,7 @@ export default function Office3D({ resumeData }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              📋 Resume
+              Resume
             </motion.button>
             <motion.button
               className="office-nav-btn"
@@ -951,7 +952,7 @@ export default function Office3D({ resumeData }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              🏆 Certifications
+              Certifications
             </motion.button>
             <motion.button
               className="office-nav-btn"
@@ -959,7 +960,7 @@ export default function Office3D({ resumeData }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              🤖 AI Chat
+              Chat
             </motion.button>
             <motion.button
               className="office-nav-btn office-nav-btn-reset"
@@ -967,7 +968,7 @@ export default function Office3D({ resumeData }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              🔄 Reset View
+              Reset View
             </motion.button>
           </div>
           <OverlayPanel type={overlayType} data={resumeData} onClose={handleClose} />

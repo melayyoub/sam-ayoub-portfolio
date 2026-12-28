@@ -1,19 +1,18 @@
-/**
- * Portfolio, show your resume in different way
- * Built by Sam Ayoub, Reallexi.com
- * https://github.com/melayyoub
- * https://sam.reallexi.com
- * Important: To use this code please leave the copyright in place
- * Reallexi LLC, https://reallexi.com
- */
-/* eslint-disable no-unused-vars */
 import { render, screen } from '@testing-library/react';
+import resumeData from '../../public/assets/resume.json';
 import App from '../App';
 
-test('Profile confirm the copyright', async () => {
+jest.mock('../components/Office3D', () => () => null);
+jest.mock('../components/AIChat', () => () => null);
+
+test('loads the resume data and renders the portfolio', async () => {
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  global.fetch = jest.fn(() => Promise.resolve({ json: () => Promise.resolve(resumeData) }));
   render(<App />);
-  setTimeout(() => {
-    const linkElement = screen.getByText(/Sam Ayoub/i);
-    expect(linkElement).toBeInTheDocument();
-  }, 3000);
+  expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Sam Ayoub, MBA');
+  expect(screen.getByText(/All rights reserved/)).toBeInTheDocument();
 });

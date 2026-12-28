@@ -1,5 +1,5 @@
 /**
- * Portfolio — Modern App with 3D Office & AI Chat
+ * Portfolio — Main application
  * Built by Sam Ayoub, Reallexi.com
  * https://sam.reallexi.com
  * © Reallexi LLC

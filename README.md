@@ -1,6 +1,6 @@
-# Sam (Mutasem Elayyoub) Ayoub Portfolio
+# Sam Ayoub Portfolio
 
-This is a professional portfolio website for Sam Ayoub, showcasing his expertise in software architecture, migration & integration consulting, and AI engineering.
+Professional portfolio of Sam Ayoub, MBA, Enterprise Architecture & Engineering Leader.
 
 ## Live Demo
 https://sam.reallexi.com
@@ -8,7 +8,7 @@ https://sam.reallexi.com
 ## Features
 - Modern responsive design with glassmorphism dark theme
 - 3D virtual office experience using Three.js
-- AI chat assistant powered by NVIDIA NIM API
+- Portfolio chat assistant with answers drawn from the resume
 - SEO optimized with complete meta tags
 - Fully responsive for all devices
 

@@ -7,7 +7,7 @@
 /* eslint-disable react/prop-types */
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiLinkedin, FiGithub, FiHeart, FiArrowUp } from 'react-icons/fi';
+import { FiLinkedin, FiGithub, FiArrowUp } from 'react-icons/fi';
 
 export default function Footer({ data }) {
   if (!data) return null;
@@ -53,16 +53,14 @@ export default function Footer({ data }) {
 
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} {name}. Built with <FiHeart className="heart-icon" /> & AI
-          </p>
-          <p className="footer-tech">
-            React • Three.js • AI
+            © {new Date().getFullYear()} {name}. All rights reserved.
           </p>
         </div>
       </div>
 
       <motion.button
         className="back-to-top"
+        aria-label="Back to top"
         onClick={scrollToTop}
         whileHover={{ scale: 1.1, y: -3 }}
         whileTap={{ scale: 0.9 }}

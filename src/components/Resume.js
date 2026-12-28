@@ -10,6 +10,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { TagCloud } from 'react-tagcloud';
 import { FiBriefcase, FiBookOpen, FiAward, FiCpu, FiTarget } from 'react-icons/fi';
 
+/* Group consecutive roles at the same company into one timeline entry */
+function groupByEmployer(work = []) {
+  return work.reduce((employers, job) => {
+    const last = employers[employers.length - 1];
+    if (last && last.company === job.company) {
+      last.roles.push(job);
+    } else {
+      employers.push({ company: job.company, location: job.location, roles: [job] });
+    }
+    return employers;
+  }, []);
+}
+
 export default function Resume({ data }) {
   const [activeTab, setActiveTab] = useState('work');
   const [selectedSkill, setSelectedSkill] = useState(null);
@@ -18,12 +31,14 @@ export default function Resume({ data }) {
 
   const { work, education, skills, certs, objectives, skillmessage } = data;
 
+  const employers = groupByEmployer(work);
+
   const tabs = [
     { id: 'work', label: 'Experience', icon: <FiBriefcase /> },
     { id: 'education', label: 'Education', icon: <FiBookOpen /> },
     { id: 'skills', label: 'Skills', icon: <FiCpu /> },
     { id: 'certs', label: 'Certifications', icon: <FiAward /> },
-    { id: 'objectives', label: 'Objectives', icon: <FiTarget /> },
+    { id: 'objectives', label: 'Focus Areas', icon: <FiTarget /> },
   ];
 
   return (
@@ -37,7 +52,7 @@ export default function Resume({ data }) {
           transition={{ duration: 0.6 }}
         >
           <span className="section-tag">Resume</span>
-          <h2 className="section-title">My <span className="gradient-text">Professional Journey</span></h2>
+          <h2 className="section-title">Professional <span className="gradient-text">Experience</span></h2>
         </motion.div>
 
         {/* Tab navigation */}
@@ -72,23 +87,32 @@ export default function Resume({ data }) {
             {/* Work Experience */}
             {activeTab === 'work' && (
               <div className="timeline">
-                {work?.map((job, i) => (
+                {employers.map((employer, i) => (
                   <motion.div
-                    key={job.company + i}
+                    key={employer.company}
                     className="timeline-item"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: Math.min(i, 3) * 0.1 }}
                   >
                     <div className="timeline-dot" />
                     <div className="timeline-content glass-card">
-                      <div className="timeline-header">
-                        <h3>{job.company}</h3>
-                        <span className="timeline-date">{job.years}</span>
+                      <div className="employer-header">
+                        <h3>{employer.company}</h3>
+                        {employer.location && <span className="employer-location">{employer.location}</span>}
                       </div>
-                      <p className="timeline-role">{job.title || job.role}</p>
-                      <p className="timeline-desc">{job.description}</p>
+                      {employer.roles.map((role) => (
+                        <div className="employer-role" key={role.title + role.years}>
+                          <div className="timeline-header">
+                            <p className="timeline-role">{role.title}</p>
+                            <span className="timeline-date">{role.years}</span>
+                          </div>
+                          <ul className="job-highlights">
+                            {role.highlights.map((item) => <li key={item}>{item}</li>)}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
                   </motion.div>
                 ))}
@@ -114,7 +138,7 @@ export default function Resume({ data }) {
                         <span className="timeline-date">{edu.graduated}</span>
                       </div>
                       <p className="timeline-role">{edu.degree}</p>
-                      <p className="timeline-desc">{edu.description}</p>
+                      {edu.description && <p className="timeline-desc">{edu.description}</p>}
                     </div>
                   </motion.div>
                 ))}
@@ -166,10 +190,10 @@ export default function Resume({ data }) {
                     transition={{ delay: i * 0.1 }}
                     whileHover={{ scale: 1.03, y: -5 }}
                   >
-                    <div className="cert-icon">🏆</div>
+                    <div className="cert-icon"><FiAward /></div>
                     <h3>{cert.title || cert.name}</h3>
                     <p>{cert.issuer || cert.source}</p>
-                    <span className="cert-date">{cert.date}</span>
+                    {cert.date && <span className="cert-date">{cert.date}</span>}
                   </motion.a>
                 ))}
               </div>

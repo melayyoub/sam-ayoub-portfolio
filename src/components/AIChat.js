@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, Sphere, Torus, Text } from '@react-three/drei';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMessageCircle, FiX, FiSend, FiCpu } from 'react-icons/fi';
+import { FiMessageCircle, FiX, FiSend, FiCpu, FiUser } from 'react-icons/fi';
 
 /* ─── Resume Knowledge Base ─── */
 const RESUME_KB = {
@@ -193,7 +193,7 @@ function ChatMessage({ message = {}, isUser = false }) {
       transition={{ duration: 0.3 }}
     >
       <div className="ai-chat-message-avatar">
-        {isUser ? '👤' : '🤖'}
+        {isUser ? <FiUser /> : <FiMessageCircle />}
       </div>
       <div className="ai-chat-message-content">
         <p>{message.text || ''}</p>
@@ -247,8 +247,6 @@ export default function AIChat() {
 const NIM_API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const NIM_API_KEY = process.env.REACT_APP_NVD_TOKEN || '';
 const NIM_MODEL = 'meta/llama-3.1-70b-instruct';
-// Debug: log env var status at module load (token presence only, never the value)
-console.log('[AIChat] REACT_APP_NVD_TOKEN present:', !!NIM_API_KEY, '| length:', NIM_API_KEY.length);
 
 // Fallback to public CORS proxy if direct API fails (due to preflight issues)
 // Using a simple CORS proxy that works with GitHub Pages
@@ -300,7 +298,6 @@ RULES:
       if (!NIM_API_KEY) {
         throw new Error('API key not configured — set REACT_APP_NVD_TOKEN env variable');
       }
-      console.log('[AIChat] Calling NVIDIA NIM API directly from browser...');
       
       // Try direct API call first
       let response = await fetch(NIM_API_URL, {
@@ -321,7 +318,6 @@ RULES:
       
       // If direct call fails, try fallback proxy
       if (!response.ok) {
-        console.log('[AIChat] Direct API failed, trying fallback proxy...');
         response = await fetch(FALLBACK_PROXY_URL, {
           method: 'POST',
           headers: {
@@ -346,7 +342,6 @@ RULES:
       }
       
       const data = await response.json();
-      console.log('[AIChat] API response received');
       const assistantMessage = data.choices?.[0]?.message?.content || "I'm having trouble connecting right now. Please try again.";
 
       setMessages(prev => [...prev, {
@@ -391,6 +386,7 @@ RULES:
         {!isOpen && (
           <motion.button
             className="ai-chat-fab"
+            aria-label="Open chat"
             onClick={() => setIsOpen(true)}
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -426,10 +422,10 @@ RULES:
               <div className="ai-chat-header-info">
                 <h3>Sam&apos;s AI Assistant</h3>
                 <span className={`ai-chat-status ${isThinking ? 'thinking' : 'online'}`}>
-                  {isThinking ? '⚡ Thinking...' : '🟢 Online'}
+                  {isThinking ? 'Thinking...' : 'Online'}
                 </span>
               </div>
-              <button className="ai-chat-close" onClick={() => setIsOpen(false)}>
+              <button className="ai-chat-close" aria-label="Close chat" onClick={() => setIsOpen(false)}>
                 <FiX size={18} />
               </button>
             </div>

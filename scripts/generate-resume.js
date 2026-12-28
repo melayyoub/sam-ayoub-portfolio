@@ -116,7 +116,7 @@ function buildPdfDocument() {
             React.createElement(Text, { style: styles.jobYears }, job.years)
           ),
           React.createElement(Text, { style: styles.jobTitle }, job.title || job.role),
-          React.createElement(Text, { style: styles.jobDesc }, job.description)
+          ...job.highlights.map((h) => React.createElement(Text, { key: h, style: styles.jobDesc }, `• ${h}`))
         )
       ),
 
@@ -220,7 +220,7 @@ function buildDocx() {
         children: [new TextRun({ text: job.title || job.role, italics: true, size: 19, color: '3454D1' })],
         spacing: { after: 40 },
       }),
-      new Paragraph({ text: job.description, spacing: { after: 40 } })
+      ...job.highlights.map(bulletParagraph)
     );
   });
 
